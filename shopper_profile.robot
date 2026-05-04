@@ -2,7 +2,7 @@
 Library  RequestsLibrary
 Library  Collections
 Library    ssl_fix.py
-Resource    ../auth/Bearer_token.robot
+Resource   Bearer_token.robot
 
 # Note: verify=False and disable_warnings=1 are used because the test environment uses self-signed SSL certificates.
 # For production environments, use proper SSL certificates or pass the CA bundle path instead.

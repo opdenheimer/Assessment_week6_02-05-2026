@@ -1,7 +1,8 @@
 *** Settings ***
 Library    RequestsLibrary
 Library    Collections
-Resource    ../auth/bearer_token.robot
+Library    ssl_fix.py
+Resource    Bearer_token.robot
 
 Test Setup    Get Bearer Token
 
@@ -25,7 +26,7 @@ Add a product to the cart
 
     Set Suite Variable    ${ITEM_ID}    ${item_id}
 
-Get all the products from the cart
+Get all products from cart
     Create Session    shopper_session    ${BASE_URL}    verify=False
 
     ${headers}=    Create Dictionary   Authorization=Bearer ${token}
@@ -37,7 +38,7 @@ Get all the products from the cart
     ${body}=  Set Variable    ${response.json()}
     Log To Console    ${body}
 
-Update a product in the cart
+Update a product in cart
     Create Session    shopper_session    ${BASE_URL}    verify=False
 
     ${headers}=    Create Dictionary   Authorization=Bearer ${token}
@@ -50,7 +51,7 @@ Update a product in the cart
 
     Should Be Equal As Integers    ${response.status_code}    200
 
-Delete a product from the cart
+Delete a product from cart
     Create Session    shopper_session    ${BASE_URL}    verify=False
     
     ${headers}=    Create Dictionary   Authorization=Bearer ${token}

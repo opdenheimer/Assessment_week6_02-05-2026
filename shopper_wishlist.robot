@@ -1,7 +1,8 @@
 *** Settings ***
 Library    RequestsLibrary
 Library    Collections
-Resource    ../auth/bearer_token.robot
+Library    ssl_fix.py
+Resource    bearer_token.robot
 
 Test Setup    Get Bearer Token
 

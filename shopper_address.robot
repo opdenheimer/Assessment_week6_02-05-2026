@@ -2,7 +2,7 @@
 Library    RequestsLibrary
 Library    Collections
 Library    ssl_fix.py
-Resource    ../auth/Bearer_token.robot
+Resource    Bearer_token.robot
 
 Test Setup    Get Bearer Token
 
@@ -36,7 +36,7 @@ Add a new address
     Set Global Variable     ${ADDRESS_ID}    ${address_id}
 
 
-Get all the addresses
+Get all addresses
     Create Session    shopper_session    ${BASE_URL}    verify=False
 
     ${headers}=  Create Dictionary    Authorization=Bearer ${token}
@@ -45,7 +45,7 @@ Get all the addresses
 
     Should Be Equal As Integers    ${response.status_code}    200
     
-Get a particular address by addressId
+Get a address by addressId
     Create Session    shopper_session    ${BASE_URL}    verify=False
 
     ${headers}=  Create Dictionary    Authorization=Bearer ${token}
@@ -59,7 +59,7 @@ Get a particular address by addressId
     Should Be Equal    ${fetched_address_id}    ${ADDRESS_ID}
 
 
-Update an added address
+Update the added address
     Create Session    shopper_session    ${BASE_URL}    verify=False
 
     ${headers}=  Create Dictionary    Authorization=Bearer ${token}
